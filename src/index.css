@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&family=Lexend:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-racing-red: #E8001C;
+  --color-race-gold: #FFD700;
+  --color-carbon-black: #0A0A0A;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  
+  --font-be-vietnam: "Be Vietnam Pro", sans-serif;
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-lexend: "Lexend", sans-serif;
+}
+
+body {
+  @apply bg-carbon-black text-white font-lexend overflow-x-hidden;
+  margin: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(232, 0, 28, 0.15) 0%, transparent 70%), linear-gradient(180deg, #000 0%, #111 100%);
+}
+
+.cinematic-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(232, 0, 28, 0.2) 0%, transparent 70%), linear-gradient(180deg, #000 0%, #111 100%);
+  z-index: -2;
+}
+
+.speed-lines {
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 100px);
+  transform: perspective(500px) rotateX(60deg);
+  transform-origin: bottom;
+  opacity: 0.3;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hud-element {
+  background: var(--color-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+.big-number {
+  @apply font-be-vietnam italic;
+  font-size: clamp(80px, 15vw, 120px);
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -5px;
+  color: var(--color-racing-red);
+  text-shadow: 4px 4px 0px var(--color-race-gold);
+}
+
+.race-label {
+  @apply font-space-grotesk uppercase;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--color-race-gold);
+  opacity: 0.8;
+}
+
+.btn-boost-clip {
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+}
+
+.gauge-container {
+  width: 140px;
+  height: 140px;
+  border: 6px solid var(--color-glass);
+  border-top-color: var(--color-racing-red);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-45deg);
+}
+
+.gauge-value {
+  transform: rotate(45deg);
+}
+
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(232, 0, 15, 0.5)); }
+  50% { filter: drop-shadow(0 0 35px rgba(232, 0, 15, 0.9)); }
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+}
+
+.glow-red {
+  animation: glowPulse 2s infinite;
+}
+
+.carbon-pattern {
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.01) 75%, rgba(255,255,255,0.01)), repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.01) 75%, rgba(255,255,255,0.01));
+  background-position: 0 0, 4px 4px;
+  background-size: 8px 8px;
+}
+
+
